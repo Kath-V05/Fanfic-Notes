@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- SECCIÓN: metadatos y PWA -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fanfic Note</title>
+<meta name="theme-color" content="#FFFBF8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- SECCIÓN: contenedor principal (la app dibuja aquí la lista o el editor) -->
+<div id="app"></div>
+
+<!-- SECCIÓN: barra lateral izquierda (menú + copia de seguridad) -->
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menú">
+  <h2>Fanfic Note</h2>
+  <a class="btn alt" href="#/">Todas las historias</a>
+  <h3>Ordenar</h3>
+  <select id="sby" aria-label="Ordenar por"><option value="name">Nombre</option><option value="createdAt">Fecha de creación</option><option value="updatedAt">Fecha de actualización</option><option value="status">Progreso</option><option value="manual">Orden manual</option></select>
+  <button class="btn alt" id="sdir"></button>
+  <h3>Ver opciones</h3>
+  <div id="views"></div>
+  <a class="btn alt" href="#/archivado">Archivado</a>
+  <a class="btn alt" href="#/papelera">Papelera</a>
+  <a class="btn alt" href="#/ajustes">Ajustes</a>
+  <a class="btn alt" href="#/estadisticas">Estadísticas</a>
+  <h3>Copia de seguridad</h3>
+  <button class="btn" id="exp">Exportar respaldo (Excel)</button>
+  <button class="btn alt" id="imp">Importar / Restaurar</button>
+  <button class="btn alt" id="impt">Importar texto (.txt, .md, .docx)</button>
+  <p id="bk" class="muted"></p>
+</aside>
+
+<!-- SECCIÓN: avisos y selector de archivo oculto -->
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept=".xlsx,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json" hidden>
+<input type="file" id="file2" accept=".txt,.md,.markdown,.docx" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
